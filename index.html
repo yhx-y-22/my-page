@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云服务器 · 配置档案</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#05070c;
+    --bg-2:#080d16;
+    --panel:rgba(255,255,255,.035);
+    --panel-2:rgba(255,255,255,.05);
+    --line:rgba(120,180,210,.16);
+    --line-soft:rgba(120,180,210,.08);
+    --txt:#e8f0f6;
+    --txt-2:#9bb0c2;
+    --txt-3:#63788c;
+    --teal:#4ee1c1;
+    --teal-dim:rgba(78,225,193,.14);
+    --blue:#5b8cff;
+    --amber:#ffc66d;
+    --mono:"Noto Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* 背景网格与光晕 */
+  .bg-grid{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(90,160,190,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(90,160,190,.055) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 85%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 85%);
+  }
+  .bg-glow{
+    position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.5;
+  }
+  .g1{width:620px;height:620px;top:-260px;left:-140px;background:radial-gradient(circle,rgba(78,225,193,.28),transparent 70%)}
+  .g2{width:700px;height:700px;top:-320px;right:-200px;background:radial-gradient(circle,rgba(91,140,255,.26),transparent 70%)}
+
+  /* 导航 */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    background:rgba(5,7,12,.72);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav{
+    max-width:1160px;margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-weight:500;letter-spacing:.02em}
+  .brand-mark{
+    width:26px;height:26px;border-radius:7px;
+    background:linear-gradient(140deg,var(--teal),var(--blue));
+    display:grid;place-items:center;
+    box-shadow:0 0 18px rgba(78,225,193,.35);
+  }
+  .brand-mark span{width:9px;height:9px;border:2px solid #04131a;border-radius:2px}
+  .brand small{
+    color:var(--txt-3);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;margin-left:2px;
+  }
+  nav ul{display:flex;gap:26px;list-style:none;font-size:13.5px}
+  nav a{color:var(--txt-2);text-decoration:none;transition:color .25s;position:relative;padding:4px 0}
+  nav a:hover{color:var(--teal)}
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--teal);
+    transition:width .3s;
+  }
+  nav a:hover::after{width:100%}
+  .nav-status{
+    display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
+    color:var(--teal);border:1px solid rgba(78,225,193,.28);border-radius:999px;
+    padding:5px 13px;background:rgba(78,225,193,.06);white-space:nowrap;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(78,225,193,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(78,225,193,.55)}
+    70%{box-shadow:0 0 0 8px rgba(78,225,193,0)}
+    100%{box-shadow:0 0 0 0 rgba(78,225,193,0)}
+  }
+
+  main{position:relative;z-index:1}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  section{padding:96px 0}
+  .sec-head{margin-bottom:44px;max-width:760px}
+  .eyebrow{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--teal);opacity:.6}
+  h2{font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:-.01em;line-height:1.3}
+  .sec-head p{color:var(--txt-2);margin-top:14px;font-size:15px;font-weight:300}
+
+  /* ===== 首屏 ===== */
+  .hero{padding:104px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .hero h1{
+    font-size:clamp(34px,4.6vw,56px);font-weight:500;line-height:1.16;letter-spacing:-.025em;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--teal),#8fd8ff 55%,var(--blue));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{color:var(--txt-2);font-size:16.5px;font-weight:300;max-width:520px}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+  .tag{
+    font-family:var(--mono);font-size:12px;color:var(--txt-2);
+    border:1px solid var(--line);border-radius:6px;padding:5px 11px;
+    background:rgba(255,255,255,.025);
+  }
+  .tag b{color:var(--teal);font-weight:500}
+
+  /* 终端卡片 */
+  .term{
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(14,22,32,.94),rgba(7,11,18,.94));
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;padding:11px 15px;
+    border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02);
+  }
+  .term-bar i{width:9px;height:9px;border-radius:50%;background:#2b3a49;display:block}
+  .term-bar i:nth-child(1){background:#ff5f57}
+  .term-bar i:nth-child(2){background:#febc2e}
+  .term-bar i:nth-child(3){background:#28c840}
+  .term-bar span{
+    margin-left:8px;font-family:var(--mono);font-size:11.5px;color:var(--txt-3);letter-spacing:.04em;
+  }
+  .term-body{padding:22px 22px 24px;font-family:var(--mono);font-size:12.8px;line-height:2}
+  .term-body .cmd{color:var(--txt-2)}
+  .term-body .cmd::before{content:"$ ";color:var(--teal)}
+  .meter{margin:14px 0 4px}
+  .meter-top{display:flex;justify-content:space-between;font-size:12px;color:var(--txt-2);margin-bottom:7px}
+  .meter-top b{color:var(--txt);font-weight:500}
+  .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+  .bar i{
+    display:block;height:100%;border-radius:99px;width:0;
+    background:linear-gradient(90deg,var(--teal),#6fd8ff);
+    transition:width 1.4s cubic-bezier(.2,.7,.2,1);
+  }
+  .bar.b2 i{background:linear-gradient(90deg,var(--blue),#a893ff)}
+  .term-foot{
+    display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:16px;
+    border-top:1px dashed rgba(120,180,210,.16);font-size:11.5px;color:var(--txt-3);
+  }
+  .term-foot b{color:var(--teal);font-weight:500}
+
+  /* 关键指标 */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:8px}
+  .stat{
+    border:1px solid var(--line);border-radius:13px;padding:24px 22px;
+    background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+    position:relative;overflow:hidden;transition:transform .35s,border-color .35s;
+  }
+  .stat::after{
+    content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(78,225,193,.6),transparent);
+    opacity:0;transition:opacity .35s;
+  }
+  .stat:hover{transform:translateY(-3px);border-color:rgba(78,225,193,.35)}
+  .stat:hover::after{opacity:1}
+  .stat .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--txt-3);text-transform:uppercase}
+  .stat .v{font-size:31px;font-weight:500;letter-spacing:-.02em;margin:10px 0 2px;line-height:1.2}
+  .stat .v small{font-size:13px;color:var(--txt-2);font-weight:400;margin-left:4px;letter-spacing:0}
+  .stat .d{font-size:12.5px;color:var(--txt-3)}
+
+  /* 通用面板 */
+  .panel{
+    border:1px solid var(--line);border-radius:14px;
+    background:rgba(255,255,255,.025);
+    overflow:hidden;
+  }
+  .panel-head{
+    padding:15px 22px;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--txt-3);display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .panel-head b{color:var(--teal);font-weight:500;letter-spacing:.06em}
+
+  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+
+  /* 规格表 */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:13px 22px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  th{
+    width:34%;color:var(--txt-3);font-weight:400;font-size:12.5px;
+    font-family:var(--mono);letter-spacing:.03em;
+  }
+  td{color:var(--txt)}
+  td .sub{display:block;color:var(--txt-3);font-size:12px;margin-top:2px}
+  td code{
+    font-family:var(--mono);font-size:12.5px;color:#9be8d8;
+    background:rgba(78,225,193,.09);border:1px solid rgba(78,225,193,.16);
+    border-radius:4px;padding:1px 5px;
+  }
+
+  /* 特性芯片 */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:20px 22px}
+  .chip{
+    font-family:var(--mono);font-size:11.5px;color:#a9c6d8;
+    border:1px solid var(--line);border-radius:5px;padding:4px 9px;
+    background:rgba(255,255,255,.03);
+  }
+  .chip.on{color:var(--teal);border-color:rgba(78,225,193,.3);background:rgba(78,225,193,.08)}
+
+  /* 存储列表 */
+  .mounts{display:flex;flex-direction:column}
+  .mount{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding:14px 22px;border-bottom:1px solid var(--line-soft);
+  }
+  .mount:last-child{border-bottom:none}
+  .mount .p{font-family:var(--mono);font-size:12.8px;color:var(--txt)}
+  .mount .p em{font-style:normal;color:var(--txt-3);font-size:11.5px;margin-left:8px}
+  .mount .s{font-family:var(--mono);font-size:12.5px;color:var(--txt-2);white-space:nowrap}
+  .mount .s b{color:var(--teal);font-weight:500}
+
+  /* 网络卡 */
+  .net-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .nic{
+    border:1px solid var(--line);border-radius:13px;padding:22px;
+    background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
+  }
+  .nic .n{font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.1em}
+  .nic .ip{font-family:var(--mono);font-size:19px;margin:10px 0 14px;letter-spacing:-.01em}
+  .nic .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--txt-3)}
+  .nic .meta b{color:var(--txt-2);font-weight:400}
+
+  /* 运行环境 */
+  .env-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .env{
+    border:1px solid var(--line);border-radius:13px;padding:20px 22px;
+    background:rgba(255,255,255,.025);transition:border-color .3s,background .3s;
+  }
+  .env:hover{border-color:rgba(78,225,193,.3);background:rgba(78,225,193,.04)}
+  .env .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--txt-3);text-transform:uppercase}
+  .env .v{font-family:var(--mono);font-size:14.5px;color:var(--txt);margin-top:9px;word-break:break-all}
+  .env .note{font-size:12px;color:var(--txt-3);margin-top:4px}
+
+  /* 说明 */
+  .notes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .note-card{
+    border:1px solid var(--line);border-left:2px solid var(--teal);
+    border-radius:10px;padding:20px 22px;background:rgba(255,255,255,.025);
+  }
+  .note-card h4{font-size:14.5px;font-weight:500;margin-bottom:7px}
+  .note-card p{font-size:13px;color:var(--txt-2);font-weight:300;line-height:1.8}
+
+  footer{
+    border-top:1px solid var(--line-soft);padding:34px 0 44px;
+    font-family:var(--mono);font-size:11.5px;color:var(--txt-3);
+  }
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* 入场动画 */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .hero{grid-template-columns:1fr;gap:40px;padding:72px 0 48px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr}
+    .env-grid{grid-template-columns:1fr 1fr}
+    .net-grid{grid-template-columns:1fr}
+    nav ul{display:none}
+    section{padding:68px 0}
+  }
+  @media (max-width:560px){
+    .wrap,.nav{padding-left:18px;padding-right:18px}
+    .stats{grid-template-columns:1fr}
+    .notes{grid-template-columns:1fr}
+    .env-grid{grid-template-columns:1fr}
+    .nav-status{font-size:10.5px;padding:4px 10px}
+    .term-body{font-size:11.8px;padding:18px}
+    th,td{padding:11px 16px}
+    th{width:40%}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow g1"></div>
+<div class="bg-glow g2"></div>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <span class="brand-mark"><span></span></span>
+      云服务器<small>Spec Sheet</small>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#overview">概览</a></li>
+        <li><a href="#compute">处理器</a></li>
+        <li><a href="#storage">存储</a></li>
+        <li><a href="#network">网络</a></li>
+        <li><a href="#runtime">运行环境</a></li>
+        <li><a href="#limits">使用说明</a></li>
+      </ul>
+    </nav>
+    <div class="nav-status"><span class="dot"></span>ONLINE</div>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 首屏 ===== -->
+  <div class="wrap">
+    <div class="hero">
+      <div class="reveal">
+        <div class="eyebrow">Cloud Instance · 配置档案</div>
+        <h1>一台跑在云端的<br><em>轻量算力节点</em></h1>
+        <p class="lead">
+          2 颗虚拟 CPU、4 GiB 内存、10 GiB 系统盘，运行 Ubuntu 22.04 LTS。
+          这是一台典型的云主机：按需分配、隔离运行、随时可用。
+        </p>
+        <div class="hero-tags">
+          <span class="tag"><b>2</b> vCPU</span>
+          <span class="tag"><b>4</b> GiB RAM</span>
+          <span class="tag"><b>10</b> GiB Disk</span>
+          <span class="tag">Ubuntu <b>22.04</b></span>
+          <span class="tag">KVM · Kata</span>
+        </div>
+      </div>
+
+      <div class="term reveal">
+        <div class="term-bar">
+          <i></i><i></i><i></i>
+          <span>cloud-node — system info</span>
+        </div>
+        <div class="term-body">
+          <div class="cmd">lscpu | grep "Model name"</div>
+          <div style="color:#9bb0c2">AMD EPYC 9Y25 · x86_64</div>
+
+          <div class="meter">
+            <div class="meter-top"><span>CPU</span><b>2 vCPU · 2.70 GHz</b></div>
+            <div class="bar"><i data-w="34%"></i></div>
+          </div>
+          <div class="meter">
+            <div class="meter-top"><span>MEM</span><b>570 MiB / 3.9 GiB</b></div>
+            <div class="bar"><i data-w="14%"></i></div>
+          </div>
+          <div class="meter">
+            <div class="meter-top"><span>DISK</span><b>72 MiB / 9.8 GiB</b></div>
+            <div class="bar b2"><i data-w="1%"></i></div>
+          </div>
+
+          <div class="term-foot">
+            <span>kernel <b>6.6.95</b></span>
+            <span>swap <b>off</b></span>
+            <span>python <b>3.12</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关键指标 -->
+    <div class="stats" id="overview">
+      <div class="stat reveal">
+        <div class="k">Processor</div>
+        <div class="v">2<small>vCPU</small></div>
+        <div class="d">AMD EPYC 9Y25 · 2.70 GHz</div>
+      </div>
+      <div class="stat reveal">
+        <div class="k">Memory</div>
+        <div class="v">4<small>GiB</small></div>
+        <div class="d">无 Swap · cgroup 硬限额</div>
+      </div>
+      <div class="stat reveal">
+        <div class="k">System Disk</div>
+        <div class="v">10<small>GiB</small></div>
+        <div class="d">overlay 根分区 · 已用 72 MiB</div>
+      </div>
+      <div class="stat reveal">
+        <div class="k">Operating System</div>
+        <div class="v">22.04<small>LTS</small></div>
+        <div class="d">Ubuntu Jammy · 内核 6.6.95</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 处理器 ===== -->
+  <section id="compute">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Compute</div>
+        <h2>处理器与内存</h2>
+        <p>两颗 vCPU 由 AMD EPYC 9Y25 平台虚拟切分而来，单核 1 线程、独享 2.70 GHz 主频，配合 64 MiB 三级缓存，应对 Web 服务、脚本与轻量计算足够。</p>
+      </div>
+
+      <div class="split">
+        <div class="panel reveal">
+          <div class="panel-head"><span>CPU &amp; Memory</span><b>lscpu / free</b></div>
+          <table>
+            <tr><th>处理器型号</th><td>AMD EPYC 9Y25 128-Core<span class="sub">云服务商定制型号，x86_64 架构</span></td></tr>
+            <tr><th>可用 vCPU</th><td>2 颗<span class="sub">2 路插槽 × 1 核 1 线程</span></td></tr>
+            <tr><th>主频</th><td>2.70 GHz<span class="sub">2695.948 MHz · 基准频率</span></td></tr>
+            <tr><th>三级缓存</th><td>64 MiB × 2</td></tr>
+            <tr><th>内存容量</th><td>4 GiB<span class="sub">MemTotal 4,129,432 kB</span></td></tr>
+            <tr><th>Swap</th><td>0 B<span class="sub">未启用交换分区</span></td></tr>
+            <tr><th>cgroup 配额</th><td><code>memory.max=4 GiB</code> · <code>cpu.max=2 核</code></td></tr>
+          </table>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-head"><span>指令集加速</span><b>flags</b></div>
+          <div class="chips">
+            <span class="chip on">AVX-512F</span>
+            <span class="chip on">AVX2</span>
+            <span class="chip on">AES-NI</span>
+            <span class="chip on">SHA-NI</span>
+            <span class="chip on">SSE4.2</span>
+            <span class="chip">x86_64</span>
+            <span class="chip">KVM 全虚拟化</span>
+          </div>
+          <div class="panel-head" style="border-top:1px solid var(--line-soft)"><span>典型用途</span><b>workload</b></div>
+          <table>
+            <tr><th>Web 服务</th><td>Nginx / Node / Python 应用托管</td></tr>
+            <tr><th>脚本与自动化</th><td>定时任务、数据处理、爬虫调度</td></tr>
+            <tr><th>开发测试</th><td>编译、容器试跑、接口联调</td></tr>
+            <tr><th>代理与中转</th><td>轻量反向代理、内网穿透</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 存储 ===== -->
+  <section id="storage">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Storage</div>
+        <h2>存储与文件系统</h2>
+        <p>根分区是容器化的 overlay 层，容量 9.8 GiB；用户目录挂载在独立的共享卷上，空间远大于系统盘，适合存放代码与数据。</p>
+      </div>
+
+      <div class="split">
+        <div class="panel reveal">
+          <div class="panel-head"><span>挂载点</span><b>df -hT</b></div>
+          <div class="mounts">
+            <div class="mount"><span class="p">/<em>overlay</em></span><span class="s"><b>9.8 GiB</b> · 已用 72 MiB</span></div>
+            <div class="mount"><span class="p">/tmp/user<em>ext4 · pmem2</em></span><span class="s"><b>9.8 GiB</b> · 本地持久内存盘</span></div>
+            <div class="mount"><span class="p">/home/user<em>hpvs_fs</em></span><span class="s"><b>10 TiB</b> · 共享卷</span></div>
+            <div class="mount"><span class="p">/dev/pmem0<em>块设备</em></span><span class="s"><b>894 MiB</b></span></div>
+            <div class="mount"><span class="p">/dev/pmem1<em>块设备</em></span><span class="s"><b>14.2 GiB</b></span></div>
+          </div>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel-head"><span>容量水位</span><b>usage</b></div>
+          <div style="padding:24px 22px">
+            <div class="meter">
+              <div class="meter-top"><span>系统盘 /</span><b>72 MiB / 9.8 GiB</b></div>
+              <div class="bar"><i data-w="2%"></i></div>
+            </div>
+            <div class="meter" style="margin-top:22px">
+              <div class="meter-top"><span>内存</span><b>570 MiB / 3.9 GiB</b></div>
+              <div class="bar b2"><i data-w="14%"></i></div>
+            </div>
+            <div class="meter" style="margin-top:22px">
+              <div class="meter-top"><span>Swap</span><b>未启用</b></div>
+              <div class="bar"><i data-w="0%"></i></div>
+            </div>
+            <p style="font-size:12.5px;color:var(--txt-3);margin-top:22px;line-height:1.85">
+              系统盘剩余约 9.7 GiB，日常安装依赖与运行服务空间充裕；
+              大文件建议放在 <span style="font-family:var(--mono);color:#9be8d8">/home/user</span> 共享卷。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 网络 ===== -->
+  <section id="network">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Network</div>
+        <h2>网络接口</h2>
+        <p>实例配备两块虚拟网卡：一块承载公网业务流量，一块是链路本地地址，用于平台内部通信。</p>
+      </div>
+      <div class="net-grid">
+        <div class="nic reveal">
+          <div class="n">eth0 · PRIMARY</div>
+          <div class="ip">9.138.27.220/32</div>
+          <div class="meta">
+            <span>状态 <b>UP</b></span>
+            <span>MTU <b>1500</b></span>
+            <span>队列 <b>fq_codel</b></span>
+          </div>
+        </div>
+        <div class="nic reveal">
+          <div class="n">eth1 · INTERNAL</div>
+          <div class="ip">169.254.112.91/32</div>
+          <div class="meta">
+            <span>类型 <b>链路本地</b></span>
+            <span>MTU <b>1420</b></span>
+            <span>用途 <b>平台内部通信</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 运行环境 ===== -->
+  <section id="runtime">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Runtime</div>
+        <h2>系统与运行环境</h2>
+        <p>基于 KVM 全虚拟化 + Kata Containers 容器隔离，内核 6.6 长期维护分支，开箱即用的语言运行时与工具链。</p>
+      </div>
+      <div class="env-grid">
+        <div class="env reveal"><div class="k">Operating System</div><div class="v">Ubuntu 22.04.5 LTS</div><div class="note">Jammy Jellyfish · 64 位</div></div>
+        <div class="env reveal"><div class="k">Kernel</div><div class="v">6.6.95-bck.4</div><div class="note">amd64 架构</div></div>
+        <div class="env reveal"><div class="k">Virtualization</div><div class="v">KVM + Kata</div><div class="note">全虚拟化 · 容器级隔离</div></div>
+        <div class="env reveal"><div class="k">Python</div><div class="v">3.12.11</div><div class="note">系统预装</div></div>
+        <div class="env reveal"><div class="k">Node.js</div><div class="v">v22.24.0</div><div class="note">LTS 分支</div></div>
+        <div class="env reveal"><div class="k">Git</div><div class="v">2.34.1</div><div class="note">版本控制</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 使用说明 ===== -->
+  <section id="limits">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Notes</div>
+        <h2>配置边界与使用建议</h2>
+        <p>这套配置的定位是「轻量、弹性、够用」，把它当主服务器跑重负载并不合适，清楚边界才好用得久。</p>
+      </div>
+      <div class="notes">
+        <div class="note-card reveal">
+          <h4>内存 4 GiB，且没有 Swap</h4>
+          <p>内存耗尽时进程会被直接终止，而不是降速换页。跑数据库、构建 Node 项目时留意留出余量，优先用内存更省的方案。</p>
+        </div>
+        <div class="note-card reveal">
+          <h4>系统盘是容器层，适合放代码</h4>
+          <p>根分区为 overlay 文件系统，重装或重建实例后内容不保证保留。长期数据与备份建议放在 /home/user 共享卷。</p>
+        </div>
+        <div class="note-card reveal">
+          <h4>2 核适合常驻轻服务</h4>
+          <p>同时跑 Nginx + 应用 + 定时任务比较从容；编译大项目、并发压测这类短时重活会明显排队，可临时升配更省时间。</p>
+        </div>
+        <div class="note-card reveal">
+          <h4>单实例，需要自己做备份</h4>
+          <p>没有冗余节点与自动故障转移。关键配置和脚本建议纳入 Git 或定期打包下载，故障时能快速重建。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>CLOUD INSTANCE · SPEC SHEET</span>
+      <span>数据采集自实例运行时 · Ubuntu 22.04.5 LTS / 2 vCPU / 4 GiB</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // 进度条：进入视口后填充
+  var bars = document.querySelectorAll('.bar i');
+  var barObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var el = e.target;
+        setTimeout(function(){ el.style.width = el.dataset.w || '0%'; }, 120);
+        barObs.unobserve(el);
+      }
+    });
+  }, {threshold:.4});
+  bars.forEach(function(b){ barObs.observe(b); });
+
+  // 区块入场
+  var reveals = document.querySelectorAll('.reveal');
+  var revObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        revObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(function(el, i){
+    el.style.transitionDelay = (i % 4) * 60 + 'ms';
+    revObs.observe(el);
+  });
+</script>
+</body>
+</html>
