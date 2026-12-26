@@ -3,24 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>云服务器 · 配置档案</title>
+<title>SIMPFUN 互通服 · Java × 基岩 同服联机</title>
+<meta name="description" content="SIMPFUN 互通服务器，Java 版与基岩版同服：地址 play.simpfun.cn:43354，端口 43354，Java 1.8.x–1.21.8、基岩 1.20.x–1.21.12 均可进入，核心版本 1.21.8，进服用 /register 注册。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Mono:wght@400;500;700&display=swap">
 <style>
   :root{
-    --bg:#05070c;
-    --bg-2:#080d16;
-    --panel:rgba(255,255,255,.035);
-    --panel-2:rgba(255,255,255,.05);
-    --line:rgba(120,180,210,.16);
-    --line-soft:rgba(120,180,210,.08);
-    --txt:#e8f0f6;
-    --txt-2:#9bb0c2;
-    --txt-3:#63788c;
-    --teal:#4ee1c1;
-    --teal-dim:rgba(78,225,193,.14);
-    --blue:#5b8cff;
-    --amber:#ffc66d;
+    --bg:#0a0f0b;
+    --bg-2:#0e1610;
+    --panel:#121c14;
+    --panel-2:#16221a;
+    --line:#243428;
+    --line-2:#2e4234;
+    --grass:#67c94f;
+    --grass-2:#8ee06f;
+    --dirt:#8a5c34;
+    --dirt-2:#6b4525;
+    --gold:#f0c14b;
+    --diamond:#5fd6e8;
+    --redstone:#e2604f;
+    --txt:#eaf3ea;
+    --txt-2:#a9bdad;
+    --txt-3:#6d8472;
     --mono:"Noto Sans Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   }
@@ -30,293 +34,364 @@
     background:var(--bg);
     color:var(--txt);
     font-family:var(--sans);
-    font-size:16px;
-    line-height:1.75;
+    font-size:16px;line-height:1.75;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  /* 背景网格与光晕 */
-  .bg-grid{
-    position:fixed;inset:0;z-index:0;pointer-events:none;
+  /* 像素噪点背景 */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
     background-image:
-      linear-gradient(rgba(90,160,190,.055) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(90,160,190,.055) 1px,transparent 1px);
-    background-size:64px 64px;
-    mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 85%);
-    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 85%);
+      linear-gradient(rgba(103,201,79,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(103,201,79,.045) 1px,transparent 1px);
+    background-size:32px 32px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 80%);
   }
-  .bg-glow{
-    position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.5;
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background:radial-gradient(circle at 12% 8%,rgba(103,201,79,.18),transparent 45%),
+               radial-gradient(circle at 88% 4%,rgba(95,214,232,.12),transparent 42%);
   }
-  .g1{width:620px;height:620px;top:-260px;left:-140px;background:radial-gradient(circle,rgba(78,225,193,.28),transparent 70%)}
-  .g2{width:700px;height:700px;top:-320px;right:-200px;background:radial-gradient(circle,rgba(91,140,255,.26),transparent 70%)}
 
-  /* 导航 */
-  header{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-    background:rgba(5,7,12,.72);
-    border-bottom:1px solid var(--line-soft);
+  header{position:sticky;top:0;z-index:60;background:rgba(10,15,11,.86);backdrop-filter:blur(14px);border-bottom:2px solid var(--line)}
+  .nav{max-width:1140px;margin:0 auto;padding:12px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:500}
+  .cube{
+    width:26px;height:26px;position:relative;flex:none;
+    background:linear-gradient(180deg,var(--grass-2) 0 38%,var(--dirt) 38% 100%);
+    box-shadow:inset 0 0 0 2px #0b110d,3px 3px 0 rgba(0,0,0,.55);
   }
-  .nav{
-    max-width:1160px;margin:0 auto;padding:14px 28px;
-    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  .cube::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(90deg,rgba(255,255,255,.16) 2px,transparent 2px),
+      linear-gradient(rgba(0,0,0,.16) 2px,transparent 2px);
+    background-size:7px 7px;
   }
-  .brand{display:flex;align-items:center;gap:11px;font-weight:500;letter-spacing:.02em}
-  .brand-mark{
-    width:26px;height:26px;border-radius:7px;
-    background:linear-gradient(140deg,var(--teal),var(--blue));
-    display:grid;place-items:center;
-    box-shadow:0 0 18px rgba(78,225,193,.35);
+  .brand b{font-size:15px;letter-spacing:.01em}
+  .brand small{font-family:var(--mono);font-size:10.5px;color:var(--txt-3);letter-spacing:.12em;margin-left:6px;text-transform:uppercase}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:13px}
+  nav a{color:var(--txt-2);text-decoration:none;transition:color .2s;padding:4px 0;border-bottom:2px solid transparent}
+  nav a:hover{color:var(--grass-2);border-bottom-color:var(--grass)}
+  .online{
+    display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;
+    color:var(--grass-2);border:2px solid #2f5233;background:rgba(103,201,79,.1);
+    padding:4px 11px;white-space:nowrap;box-shadow:3px 3px 0 rgba(0,0,0,.4);
   }
-  .brand-mark span{width:9px;height:9px;border:2px solid #04131a;border-radius:2px}
-  .brand small{
-    color:var(--txt-3);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-    text-transform:uppercase;margin-left:2px;
-  }
-  nav ul{display:flex;gap:26px;list-style:none;font-size:13.5px}
-  nav a{color:var(--txt-2);text-decoration:none;transition:color .25s;position:relative;padding:4px 0}
-  nav a:hover{color:var(--teal)}
-  nav a::after{
-    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--teal);
-    transition:width .3s;
-  }
-  nav a:hover::after{width:100%}
-  .nav-status{
-    display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
-    color:var(--teal);border:1px solid rgba(78,225,193,.28);border-radius:999px;
-    padding:5px 13px;background:rgba(78,225,193,.06);white-space:nowrap;
-  }
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(78,225,193,.6);animation:pulse 2.4s infinite}
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(78,225,193,.55)}
-    70%{box-shadow:0 0 0 8px rgba(78,225,193,0)}
-    100%{box-shadow:0 0 0 0 rgba(78,225,193,0)}
-  }
+  .led{width:6px;height:6px;background:var(--grass-2);box-shadow:0 0 6px var(--grass);animation:blink 2s steps(2,end) infinite}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
 
   main{position:relative;z-index:1}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-  section{padding:96px 0}
-  .sec-head{margin-bottom:44px;max-width:760px}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 26px}
+  section{padding:82px 0}
+  .sec-head{max-width:760px;margin-bottom:38px}
   .eyebrow{
-    font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:14px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--grass-2);display:flex;align-items:center;gap:9px;margin-bottom:12px;
   }
-  .eyebrow::before{content:"";width:26px;height:1px;background:var(--teal);opacity:.6}
-  h2{font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:-.01em;line-height:1.3}
-  .sec-head p{color:var(--txt-2);margin-top:14px;font-size:15px;font-weight:300}
+  .eyebrow::before{content:"";width:9px;height:9px;background:var(--grass);box-shadow:2px 2px 0 rgba(0,0,0,.5)}
+  h2{font-size:clamp(23px,3vw,31px);font-weight:500;letter-spacing:-.01em;line-height:1.3}
+  .sec-head p{color:var(--txt-2);margin-top:12px;font-size:14.5px;font-weight:300}
 
   /* ===== 首屏 ===== */
-  .hero{padding:104px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-  .hero h1{
-    font-size:clamp(34px,4.6vw,56px);font-weight:500;line-height:1.16;letter-spacing:-.025em;
-    margin-bottom:22px;
+  .hero{padding:86px 0 60px;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;
+    color:var(--gold);border:2px solid #4a3d1c;background:rgba(240,193,75,.09);
+    padding:5px 11px;margin-bottom:20px;box-shadow:3px 3px 0 rgba(0,0,0,.4);
   }
-  .hero h1 em{
-    font-style:normal;
-    background:linear-gradient(100deg,var(--teal),#8fd8ff 55%,var(--blue));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+  h1{
+    font-size:clamp(32px,4.4vw,52px);font-weight:700;line-height:1.14;letter-spacing:-.02em;
+    margin-bottom:18px;
   }
-  .hero p.lead{color:var(--txt-2);font-size:16.5px;font-weight:300;max-width:520px}
-  .hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
-  .tag{
-    font-family:var(--mono);font-size:12px;color:var(--txt-2);
-    border:1px solid var(--line);border-radius:6px;padding:5px 11px;
-    background:rgba(255,255,255,.025);
+  h1 span{color:var(--grass-2);text-shadow:3px 3px 0 rgba(0,0,0,.55)}
+  .lead{color:var(--txt-2);font-size:16px;font-weight:300;max-width:500px}
+  .addr{
+    margin-top:28px;display:flex;align-items:stretch;gap:0;max-width:520px;
+    border:2px solid var(--line-2);background:var(--panel);box-shadow:5px 5px 0 rgba(0,0,0,.5);
   }
-  .tag b{color:var(--teal);font-weight:500}
+  .addr .txt{
+    flex:1;padding:14px 16px;font-family:var(--mono);font-size:15.5px;letter-spacing:.02em;
+    display:flex;align-items:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .addr .txt em{font-style:normal;color:var(--grass-2)}
+  .copy{
+    flex:none;padding:0 18px;border:none;border-left:2px solid var(--line-2);cursor:pointer;
+    background:linear-gradient(180deg,var(--grass),#4fae3d);color:#08130a;
+    font-family:var(--mono);font-size:12.5px;font-weight:500;
+    transition:filter .2s;
+  }
+  .copy:hover{filter:brightness(1.1)}
+  .copy:active{transform:translateY(1px)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .pill{
+    font-family:var(--mono);font-size:11.5px;color:var(--txt-2);
+    border:2px solid var(--line);background:rgba(255,255,255,.02);padding:4px 10px;
+  }
+  .pill b{color:var(--grass-2);font-weight:500}
 
-  /* 终端卡片 */
-  .term{
-    border:1px solid var(--line);border-radius:14px;overflow:hidden;
-    background:linear-gradient(180deg,rgba(14,22,32,.94),rgba(7,11,18,.94));
-    box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset;
+  /* 方块插画 */
+  .art{position:relative;height:340px;display:grid;place-items:center}
+  .block{
+    position:absolute;width:120px;height:120px;
+    box-shadow:inset 0 0 0 3px #0b110d,10px 12px 0 rgba(0,0,0,.45);
+    animation:float 6s ease-in-out infinite;
   }
-  .term-bar{
-    display:flex;align-items:center;gap:8px;padding:11px 15px;
-    border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02);
+  .block::after{
+    content:"";position:absolute;inset:0;opacity:.9;
+    background-image:
+      linear-gradient(90deg,rgba(255,255,255,.13) 10px,transparent 10px),
+      linear-gradient(rgba(0,0,0,.14) 10px,transparent 10px);
+    background-size:20px 20px;
   }
-  .term-bar i{width:9px;height:9px;border-radius:50%;background:#2b3a49;display:block}
-  .term-bar i:nth-child(1){background:#ff5f57}
-  .term-bar i:nth-child(2){background:#febc2e}
-  .term-bar i:nth-child(3){background:#28c840}
-  .term-bar span{
-    margin-left:8px;font-family:var(--mono);font-size:11.5px;color:var(--txt-3);letter-spacing:.04em;
-  }
-  .term-body{padding:22px 22px 24px;font-family:var(--mono);font-size:12.8px;line-height:2}
-  .term-body .cmd{color:var(--txt-2)}
-  .term-body .cmd::before{content:"$ ";color:var(--teal)}
-  .meter{margin:14px 0 4px}
-  .meter-top{display:flex;justify-content:space-between;font-size:12px;color:var(--txt-2);margin-bottom:7px}
-  .meter-top b{color:var(--txt);font-weight:500}
-  .bar{height:5px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-  .bar i{
-    display:block;height:100%;border-radius:99px;width:0;
-    background:linear-gradient(90deg,var(--teal),#6fd8ff);
-    transition:width 1.4s cubic-bezier(.2,.7,.2,1);
-  }
-  .bar.b2 i{background:linear-gradient(90deg,var(--blue),#a893ff)}
-  .term-foot{
-    display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:16px;
-    border-top:1px dashed rgba(120,180,210,.16);font-size:11.5px;color:var(--txt-3);
-  }
-  .term-foot b{color:var(--teal);font-weight:500}
+  .b1{top:102px;left:16px;z-index:3;
+    background:linear-gradient(180deg,var(--grass-2) 0 34%,var(--dirt) 34% 100%);}
+  .b2{top:34px;right:24px;z-index:2;width:92px;height:92px;animation-delay:-1.6s;
+    background:linear-gradient(180deg,#9aa4ad 0 40%,#78838d 40% 100%);}
+  .b3{bottom:26px;right:78px;z-index:4;width:76px;height:76px;animation-delay:-3.1s;
+    background:linear-gradient(180deg,#7be0ef 0 38%,#3f9db0 38% 100%);}
+  .b4{bottom:52px;left:64px;z-index:1;width:58px;height:58px;animation-delay:-4.4s;
+    background:linear-gradient(180deg,#f0c14b 0 40%,#b98f2c 40% 100%);}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 
-  /* 关键指标 */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:8px}
-  .stat{
-    border:1px solid var(--line);border-radius:13px;padding:24px 22px;
-    background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
-    position:relative;overflow:hidden;transition:transform .35s,border-color .35s;
+  /* ===== 连接信息 ===== */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    border:2px solid var(--line);background:linear-gradient(160deg,var(--panel-2),var(--panel));
+    padding:22px;box-shadow:5px 5px 0 rgba(0,0,0,.4);position:relative;
+    transition:transform .3s,border-color .3s;
   }
-  .stat::after{
-    content:"";position:absolute;top:0;left:0;right:0;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(78,225,193,.6),transparent);
-    opacity:0;transition:opacity .35s;
+  .card:hover{transform:translateY(-3px);border-color:var(--line-2)}
+  .card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--txt-3);text-transform:uppercase}
+  .card .v{
+    font-family:var(--mono);font-size:19px;margin:11px 0 12px;word-break:break-all;line-height:1.4;
   }
-  .stat:hover{transform:translateY(-3px);border-color:rgba(78,225,193,.35)}
-  .stat:hover::after{opacity:1}
-  .stat .k{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--txt-3);text-transform:uppercase}
-  .stat .v{font-size:31px;font-weight:500;letter-spacing:-.02em;margin:10px 0 2px;line-height:1.2}
-  .stat .v small{font-size:13px;color:var(--txt-2);font-weight:400;margin-left:4px;letter-spacing:0}
-  .stat .d{font-size:12.5px;color:var(--txt-3)}
+  .card .v.green{color:var(--grass-2)}
+  .card .v.gold{color:var(--gold)}
+  .card .hint{font-size:12px;color:var(--txt-3);line-height:1.7}
+  .mini-copy{
+    font-family:var(--mono);font-size:11px;color:var(--txt-2);cursor:pointer;
+    background:transparent;border:2px solid var(--line);padding:4px 10px;transition:.2s;
+  }
+  .mini-copy:hover{color:var(--grass-2);border-color:#3a5c40}
 
-  /* 通用面板 */
-  .panel{
-    border:1px solid var(--line);border-radius:14px;
-    background:rgba(255,255,255,.025);
-    overflow:hidden;
+  /* ===== 种子 ===== */
+  .seed-box{
+    border:2px solid #3c3320;background:linear-gradient(160deg,#1c1a10,#12160e);
+    padding:32px;box-shadow:7px 7px 0 rgba(0,0,0,.5);position:relative;overflow:hidden;
   }
-  .panel-head{
-    padding:15px 22px;border-bottom:1px solid var(--line-soft);
-    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--txt-3);display:flex;justify-content:space-between;align-items:center;gap:12px;
+  .seed-box::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(circle at 85% 15%,rgba(240,193,75,.16),transparent 60%);
   }
-  .panel-head b{color:var(--teal);font-weight:500;letter-spacing:.06em}
+  .seed-label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;position:relative}
+  .seed-num{
+    font-family:var(--mono);font-size:clamp(22px,3.6vw,36px);font-weight:700;letter-spacing:.02em;
+    color:#ffe9a8;margin:14px 0 4px;position:relative;word-break:break-all;line-height:1.3;
+  }
+  .seed-sub{font-size:12.5px;color:#a99a6f;position:relative}
+  .seed-actions{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;position:relative}
+  .btn{
+    display:inline-block;text-decoration:none;font-size:13.5px;padding:10px 20px;cursor:pointer;
+    border:2px solid #0b110d;font-family:var(--sans);transition:.2s;
+    box-shadow:4px 4px 0 rgba(0,0,0,.45);
+  }
+  .btn-primary{background:linear-gradient(180deg,var(--grass-2),#57b843);color:#08130a;font-weight:500}
+  .btn-primary:hover{filter:brightness(1.06);transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+  .btn-ghost{background:transparent;border:2px solid var(--line-2);color:var(--txt-2)}
+  .btn-ghost:hover{color:var(--grass-2);border-color:#3e6346;transform:translate(-1px,-1px)}
 
-  .split{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .note{border-left:3px solid var(--grass);background:rgba(103,201,79,.05);padding:16px 18px}
+  .note h4{font-size:14px;font-weight:500;margin-bottom:6px}
+  .note p{font-size:12.8px;color:var(--txt-2);font-weight:300;line-height:1.8}
+  .note.warn{border-left-color:var(--gold);background:rgba(240,193,75,.05)}
 
-  /* 规格表 */
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th,td{text-align:left;padding:13px 22px;border-bottom:1px solid var(--line-soft);vertical-align:top}
-  tr:last-child td{border-bottom:none}
-  th{
-    width:34%;color:var(--txt-3);font-weight:400;font-size:12.5px;
-    font-family:var(--mono);letter-spacing:.03em;
+  /* ===== 进服步骤 ===== */
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .step-col{border:2px solid var(--line);background:var(--panel);box-shadow:5px 5px 0 rgba(0,0,0,.4)}
+  .step-head{
+    padding:14px 20px;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.1em;
   }
-  td{color:var(--txt)}
-  td .sub{display:block;color:var(--txt-3);font-size:12px;margin-top:2px}
+  .step-head .tag{
+    font-size:10px;padding:2px 7px;border:1px solid currentColor;letter-spacing:.06em;
+  }
+  .sedition-java{color:#ffd48a}
+  .sedition-be{color:#7be0ef}
+  .step-list{list-style:none;padding:8px 0}
+  .step-list li{display:flex;gap:14px;padding:13px 20px;border-bottom:1px dashed rgba(46,66,52,.7)}
+  .step-list li:last-child{border-bottom:none}
+  .step-list .n{
+    flex:none;width:22px;height:22px;display:grid;place-items:center;
+    font-family:var(--mono);font-size:11px;color:#08130a;background:var(--grass-2);
+    box-shadow:2px 2px 0 rgba(0,0,0,.5);
+  }
+  .step-list .t{font-size:13.4px;color:var(--txt);line-height:1.6}
+  .step-list .t b{color:var(--grass-2);font-weight:500;font-family:var(--mono);font-size:12.8px}
+  .step-list .t small{display:block;color:var(--txt-3);font-size:12px;margin-top:3px}
+
+  /* ===== 注册方式 ===== */
+  .cmd-box{
+    margin-top:6px;border:2px solid var(--line-2);background:#0b130d;
+    box-shadow:5px 5px 0 rgba(0,0,0,.5);overflow:hidden;
+  }
+  .cmd-top{
+    display:flex;align-items:center;gap:10px;padding:10px 16px;
+    border-bottom:2px solid var(--line);background:rgba(103,201,79,.05);
+    font-family:var(--mono);font-size:10.8px;color:var(--txt-3);letter-spacing:.12em;text-transform:uppercase;
+  }
+  .cmd-top .sq{width:7px;height:7px;background:var(--grass-2);flex:none}
+  .cmd-body{display:flex;align-items:stretch}
+  .cmd-line{
+    flex:1;padding:20px 18px;font-family:var(--mono);font-size:clamp(12.5px,2vw,17px);
+    color:#d9f6cb;white-space:nowrap;overflow-x:auto;
+  }
+  .cmd-line .slash{color:var(--grass-2)}
+  .cmd-line .arg{color:var(--gold)}
+  .cmd-body .copy{border-left:2px solid var(--line-2);border-radius:0;font-size:12.5px;padding:0 18px}
+  .cmd-caption{
+    display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 18px;
+    border-top:2px solid var(--line);background:rgba(0,0,0,.25);
+    font-size:12px;color:var(--txt-2);
+  }
+  .cmd-caption span{display:flex;align-items:center;gap:7px}
+  .cmd-caption i{
+    font-style:normal;width:16px;height:16px;display:grid;place-items:center;flex:none;
+    background:var(--grass-2);color:#08130a;font-family:var(--mono);font-size:10px;font-weight:500;
+  }
+  .pwd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  .pwd-card{
+    border:2px solid var(--line);background:var(--panel);padding:18px 20px;
+    box-shadow:4px 4px 0 rgba(0,0,0,.35);
+  }
+  .pwd-card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--txt-3);text-transform:uppercase}
+  .pwd-card .v{font-family:var(--mono);font-size:15px;color:var(--grass-2);margin-top:8px;word-break:break-all}
+  .pwd-card p{font-size:12.5px;color:var(--txt-2);font-weight:300;margin-top:7px;line-height:1.8}
+
+  /* ===== 可加入版本 ===== */
+  .ver-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .ver{
+    border:2px solid var(--line);background:linear-gradient(160deg,var(--panel-2),var(--panel));
+    box-shadow:5px 5px 0 rgba(0,0,0,.4);padding:26px 24px;position:relative;
+    transition:transform .3s,border-color .3s;
+  }
+  .ver:hover{transform:translateY(-3px);border-color:var(--line-2)}
+  .ver .edition{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase}
+  .ver.java .edition{color:#ffd48a}
+  .ver.be .edition{color:#7be0ef}
+  .ver .range{font-family:var(--mono);font-size:clamp(19px,2.5vw,25px);margin:13px 0 2px;letter-spacing:.01em;line-height:1.3}
+  .ver .range em{font-style:normal;color:var(--txt-3);font-size:.6em;margin:0 5px}
+  .ver .desc{font-size:12.8px;color:var(--txt-2);font-weight:300;margin-top:10px;line-height:1.85}
+  .ver .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .ver .chips span{
+    font-family:var(--mono);font-size:10.8px;padding:3px 9px;
+    border:1px solid var(--line-2);color:var(--txt-2);
+  }
+  .ver .chips span.on{color:#08130a;background:var(--grass-2);border-color:var(--grass-2);font-weight:500}
+  .ver-note{
+    margin-top:16px;border:2px solid var(--line);border-left:4px solid var(--grass);
+    background:rgba(103,201,79,.05);padding:16px 20px;font-size:12.8px;color:var(--txt-2);
+    font-weight:300;line-height:1.85;
+  }
+  .ver-note b{color:var(--txt);font-weight:500}
+  .core{
+    display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;
+    border:2px solid #3c3320;background:linear-gradient(120deg,rgba(240,193,75,.1),rgba(240,193,75,.02));
+    padding:14px 20px;margin-bottom:18px;box-shadow:4px 4px 0 rgba(0,0,0,.4);
+  }
+  .core-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .core-v{font-family:var(--mono);font-size:20px;color:#ffe9a8;line-height:1.2}
+  .core-d{font-size:12.5px;color:var(--txt-2);font-weight:300;flex:1;min-width:220px;line-height:1.75}
+
+  /* ===== 互通对比 ===== */
+  .table-wrap{border:2px solid var(--line);background:var(--panel);box-shadow:5px 5px 0 rgba(0,0,0,.4);overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.4px;min-width:560px}
+  th,td{padding:14px 20px;text-align:left;border-bottom:1px solid rgba(46,66,52,.7);vertical-align:top}
+  thead th{
+    background:rgba(103,201,79,.07);font-family:var(--mono);font-size:11.5px;
+    letter-spacing:.1em;color:var(--txt-2);text-transform:uppercase;border-bottom:2px solid var(--line);
+  }
+  tbody tr:last-child td{border-bottom:none}
+  tbody th{font-weight:400;color:var(--txt-3);font-size:12.8px;width:26%}
   td code{
-    font-family:var(--mono);font-size:12.5px;color:#9be8d8;
-    background:rgba(78,225,193,.09);border:1px solid rgba(78,225,193,.16);
-    border-radius:4px;padding:1px 5px;
+    font-family:var(--mono);font-size:12.4px;color:var(--grass-2);
+    background:rgba(103,201,79,.1);padding:1px 6px;border:1px solid rgba(103,201,79,.2);
   }
 
-  /* 特性芯片 */
-  .chips{display:flex;flex-wrap:wrap;gap:8px;padding:20px 22px}
-  .chip{
-    font-family:var(--mono);font-size:11.5px;color:#a9c6d8;
-    border:1px solid var(--line);border-radius:5px;padding:4px 9px;
-    background:rgba(255,255,255,.03);
+  /* ===== FAQ ===== */
+  .faq{max-width:880px}
+  .faq details{border:2px solid var(--line);background:var(--panel);margin-bottom:10px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:15px 20px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
   }
-  .chip.on{color:var(--teal);border-color:rgba(78,225,193,.3);background:rgba(78,225,193,.08)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--mono);color:var(--grass-2);font-size:17px;transition:transform .25s;flex:none}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{font-size:13px;color:var(--txt-2);font-weight:300;padding:0 20px 18px;line-height:1.9}
 
-  /* 存储列表 */
-  .mounts{display:flex;flex-direction:column}
-  .mount{
-    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-    padding:14px 22px;border-bottom:1px solid var(--line-soft);
+  footer{border-top:2px solid var(--line);padding:30px 0 40px;font-family:var(--mono);font-size:11.5px;color:var(--txt-3)}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  /* 提示条 */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:200;
+    background:var(--grass-2);color:#08130a;font-family:var(--mono);font-size:12.5px;font-weight:500;
+    padding:10px 20px;border:2px solid #0b110d;box-shadow:4px 4px 0 rgba(0,0,0,.5);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
   }
-  .mount:last-child{border-bottom:none}
-  .mount .p{font-family:var(--mono);font-size:12.8px;color:var(--txt)}
-  .mount .p em{font-style:normal;color:var(--txt-3);font-size:11.5px;margin-left:8px}
-  .mount .s{font-family:var(--mono);font-size:12.5px;color:var(--txt-2);white-space:nowrap}
-  .mount .s b{color:var(--teal);font-weight:500}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 
-  /* 网络卡 */
-  .net-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .nic{
-    border:1px solid var(--line);border-radius:13px;padding:22px;
-    background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
-  }
-  .nic .n{font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.1em}
-  .nic .ip{font-family:var(--mono);font-size:19px;margin:10px 0 14px;letter-spacing:-.01em}
-  .nic .meta{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--txt-3)}
-  .nic .meta b{color:var(--txt-2);font-weight:400}
-
-  /* 运行环境 */
-  .env-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .env{
-    border:1px solid var(--line);border-radius:13px;padding:20px 22px;
-    background:rgba(255,255,255,.025);transition:border-color .3s,background .3s;
-  }
-  .env:hover{border-color:rgba(78,225,193,.3);background:rgba(78,225,193,.04)}
-  .env .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--txt-3);text-transform:uppercase}
-  .env .v{font-family:var(--mono);font-size:14.5px;color:var(--txt);margin-top:9px;word-break:break-all}
-  .env .note{font-size:12px;color:var(--txt-3);margin-top:4px}
-
-  /* 说明 */
-  .notes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-  .note-card{
-    border:1px solid var(--line);border-left:2px solid var(--teal);
-    border-radius:10px;padding:20px 22px;background:rgba(255,255,255,.025);
-  }
-  .note-card h4{font-size:14.5px;font-weight:500;margin-bottom:7px}
-  .note-card p{font-size:13px;color:var(--txt-2);font-weight:300;line-height:1.8}
-
-  footer{
-    border-top:1px solid var(--line-soft);padding:34px 0 44px;
-    font-family:var(--mono);font-size:11.5px;color:var(--txt-3);
-  }
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-  /* 入场动画 */
-  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
 
-  @media (max-width:960px){
-    .hero{grid-template-columns:1fr;gap:40px;padding:72px 0 48px}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .split{grid-template-columns:1fr}
-    .env-grid{grid-template-columns:1fr 1fr}
-    .net-grid{grid-template-columns:1fr}
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:24px;padding:64px 0 40px}
+    .art{height:240px;order:-1}
+    .grid3{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .pwd{grid-template-columns:1fr}
+    .ver-grid{grid-template-columns:1fr}
+    .notes{grid-template-columns:1fr}
     nav ul{display:none}
-    section{padding:68px 0}
+    section{padding:60px 0}
   }
   @media (max-width:560px){
-    .wrap,.nav{padding-left:18px;padding-right:18px}
-    .stats{grid-template-columns:1fr}
-    .notes{grid-template-columns:1fr}
-    .env-grid{grid-template-columns:1fr}
-    .nav-status{font-size:10.5px;padding:4px 10px}
-    .term-body{font-size:11.8px;padding:18px}
-    th,td{padding:11px 16px}
-    th{width:40%}
+    .wrap,.nav{padding-left:16px;padding-right:16px}
+    .addr .txt{font-size:13px;padding:12px}
+    .seed-box{padding:22px}
+    .seed-num{font-size:22px}
+    .art{height:200px}
+    .block{width:84px;height:84px}
+    .b2{width:64px;height:64px}
+    .b3{width:54px;height:54px}
+    .b4{width:42px;height:42px}
+    th,td{padding:11px 14px}
   }
 </style>
 </head>
 <body>
-<div class="bg-grid"></div>
-<div class="bg-glow g1"></div>
-<div class="bg-glow g2"></div>
 
 <header>
   <div class="nav">
     <div class="brand">
-      <span class="brand-mark"><span></span></span>
-      云服务器<small>Spec Sheet</small>
+      <span class="cube"></span>
+      <b>SIMPFUN 互通服</b><small>Java × Bedrock</small>
     </div>
     <nav>
       <ul>
-        <li><a href="#overview">概览</a></li>
-        <li><a href="#compute">处理器</a></li>
-        <li><a href="#storage">存储</a></li>
-        <li><a href="#network">网络</a></li>
-        <li><a href="#runtime">运行环境</a></li>
-        <li><a href="#limits">使用说明</a></li>
+        <li><a href="#connect">连接方式</a></li>
+        <li><a href="#seed">世界种子</a></li>
+        <li><a href="#join">进服步骤</a></li>
+        <li><a href="#register">注册方式</a></li>
+        <li><a href="#versions">可加入版本</a></li>
+        <li><a href="#cross">互通说明</a></li>
+        <li><a href="#faq">常见问题</a></li>
       </ul>
     </nav>
-    <div class="nav-status"><span class="dot"></span>ONLINE</div>
+    <div class="online"><span class="led"></span>ONLINE</div>
   </div>
 </header>
 
@@ -325,284 +400,337 @@
   <div class="wrap">
     <div class="hero">
       <div class="reveal">
-        <div class="eyebrow">Cloud Instance · 配置档案</div>
-        <h1>一台跑在云端的<br><em>轻量算力节点</em></h1>
+        <div class="badge">互通服务器 · JAVA + 基岩 同服</div>
+        <h1>一个地址，<span>两端同服</span><br>SIMPFUN 联机世界</h1>
         <p class="lead">
-          2 颗虚拟 CPU、4 GiB 内存、10 GiB 系统盘，运行 Ubuntu 22.04 LTS。
-          这是一台典型的云主机：按需分配、隔离运行、随时可用。
+          手机、平板、电脑端都能进。Java 版填地址，基岩版填地址加端口，
+          进去就是同一个世界、同一片地形。
         </p>
-        <div class="hero-tags">
-          <span class="tag"><b>2</b> vCPU</span>
-          <span class="tag"><b>4</b> GiB RAM</span>
-          <span class="tag"><b>10</b> GiB Disk</span>
-          <span class="tag">Ubuntu <b>22.04</b></span>
-          <span class="tag">KVM · Kata</span>
+
+        <div class="addr">
+          <div class="txt">play.simpfun.cn<em>:43354</em></div>
+          <button class="copy" data-copy="play.simpfun.cn:43354">复制地址</button>
+        </div>
+
+        <div class="hero-meta">
+          <span class="pill">IP <b>play.simpfun.cn</b></span>
+          <span class="pill">端口 <b>43354</b></span>
+          <span class="pill">类型 <b>互通服</b></span>
         </div>
       </div>
 
-      <div class="term reveal">
-        <div class="term-bar">
-          <i></i><i></i><i></i>
-          <span>cloud-node — system info</span>
-        </div>
-        <div class="term-body">
-          <div class="cmd">lscpu | grep "Model name"</div>
-          <div style="color:#9bb0c2">AMD EPYC 9Y25 · x86_64</div>
-
-          <div class="meter">
-            <div class="meter-top"><span>CPU</span><b>2 vCPU · 2.70 GHz</b></div>
-            <div class="bar"><i data-w="34%"></i></div>
-          </div>
-          <div class="meter">
-            <div class="meter-top"><span>MEM</span><b>570 MiB / 3.9 GiB</b></div>
-            <div class="bar"><i data-w="14%"></i></div>
-          </div>
-          <div class="meter">
-            <div class="meter-top"><span>DISK</span><b>72 MiB / 9.8 GiB</b></div>
-            <div class="bar b2"><i data-w="1%"></i></div>
-          </div>
-
-          <div class="term-foot">
-            <span>kernel <b>6.6.95</b></span>
-            <span>swap <b>off</b></span>
-            <span>python <b>3.12</b></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 关键指标 -->
-    <div class="stats" id="overview">
-      <div class="stat reveal">
-        <div class="k">Processor</div>
-        <div class="v">2<small>vCPU</small></div>
-        <div class="d">AMD EPYC 9Y25 · 2.70 GHz</div>
-      </div>
-      <div class="stat reveal">
-        <div class="k">Memory</div>
-        <div class="v">4<small>GiB</small></div>
-        <div class="d">无 Swap · cgroup 硬限额</div>
-      </div>
-      <div class="stat reveal">
-        <div class="k">System Disk</div>
-        <div class="v">10<small>GiB</small></div>
-        <div class="d">overlay 根分区 · 已用 72 MiB</div>
-      </div>
-      <div class="stat reveal">
-        <div class="k">Operating System</div>
-        <div class="v">22.04<small>LTS</small></div>
-        <div class="d">Ubuntu Jammy · 内核 6.6.95</div>
+      <div class="art reveal">
+        <div class="block b1"></div>
+        <div class="block b2"></div>
+        <div class="block b3"></div>
+        <div class="block b4"></div>
       </div>
     </div>
   </div>
 
-  <!-- ===== 处理器 ===== -->
-  <section id="compute">
+  <!-- ===== 连接信息 ===== -->
+  <section id="connect">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="eyebrow">Compute</div>
-        <h2>处理器与内存</h2>
-        <p>两颗 vCPU 由 AMD EPYC 9Y25 平台虚拟切分而来，单核 1 线程、独享 2.70 GHz 主频，配合 64 MiB 三级缓存，应对 Web 服务、脚本与轻量计算足够。</p>
+        <div class="eyebrow">Connect</div>
+        <h2>服务器连接信息</h2>
+        <p>三个值记清楚就够了：地址、IP、端口。Java 版一般只需要填「地址」；基岩版要把地址和端口分开填。</p>
       </div>
 
-      <div class="split">
-        <div class="panel reveal">
-          <div class="panel-head"><span>CPU &amp; Memory</span><b>lscpu / free</b></div>
-          <table>
-            <tr><th>处理器型号</th><td>AMD EPYC 9Y25 128-Core<span class="sub">云服务商定制型号，x86_64 架构</span></td></tr>
-            <tr><th>可用 vCPU</th><td>2 颗<span class="sub">2 路插槽 × 1 核 1 线程</span></td></tr>
-            <tr><th>主频</th><td>2.70 GHz<span class="sub">2695.948 MHz · 基准频率</span></td></tr>
-            <tr><th>三级缓存</th><td>64 MiB × 2</td></tr>
-            <tr><th>内存容量</th><td>4 GiB<span class="sub">MemTotal 4,129,432 kB</span></td></tr>
-            <tr><th>Swap</th><td>0 B<span class="sub">未启用交换分区</span></td></tr>
-            <tr><th>cgroup 配额</th><td><code>memory.max=4 GiB</code> · <code>cpu.max=2 核</code></td></tr>
-          </table>
+      <div class="grid3">
+        <div class="card reveal">
+          <div class="k">Address · 完整地址</div>
+          <div class="v green">play.simpfun.cn:43354</div>
+          <div class="hint">Java 版「服务器地址」栏直接粘贴这一行，冒号后面的数字就是端口。</div>
+          <div style="margin-top:14px"><button class="mini-copy" data-copy="play.simpfun.cn:43354">复制</button></div>
         </div>
-
-        <div class="panel reveal">
-          <div class="panel-head"><span>指令集加速</span><b>flags</b></div>
-          <div class="chips">
-            <span class="chip on">AVX-512F</span>
-            <span class="chip on">AVX2</span>
-            <span class="chip on">AES-NI</span>
-            <span class="chip on">SHA-NI</span>
-            <span class="chip on">SSE4.2</span>
-            <span class="chip">x86_64</span>
-            <span class="chip">KVM 全虚拟化</span>
-          </div>
-          <div class="panel-head" style="border-top:1px solid var(--line-soft)"><span>典型用途</span><b>workload</b></div>
-          <table>
-            <tr><th>Web 服务</th><td>Nginx / Node / Python 应用托管</td></tr>
-            <tr><th>脚本与自动化</th><td>定时任务、数据处理、爬虫调度</td></tr>
-            <tr><th>开发测试</th><td>编译、容器试跑、接口联调</td></tr>
-            <tr><th>代理与中转</th><td>轻量反向代理、内网穿透</td></tr>
-          </table>
+        <div class="card reveal">
+          <div class="k">IP / Host</div>
+          <div class="v">play.simpfun.cn</div>
+          <div class="hint">基岩版「服务器地址」栏填这里，不带端口号。</div>
+          <div style="margin-top:14px"><button class="mini-copy" data-copy="play.simpfun.cn">复制</button></div>
+        </div>
+        <div class="card reveal">
+          <div class="k">Port · 端口</div>
+          <div class="v gold">43354</div>
+          <div class="hint">基岩版「端口」栏单独填这个数字，Java 版不用单独填。</div>
+          <div style="margin-top:14px"><button class="mini-copy" data-copy="43354">复制</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== 存储 ===== -->
-  <section id="storage">
+  <!-- ===== 种子 ===== -->
+  <section id="seed">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="eyebrow">Storage</div>
-        <h2>存储与文件系统</h2>
-        <p>根分区是容器化的 overlay 层，容量 9.8 GiB；用户目录挂载在独立的共享卷上，空间远大于系统盘，适合存放代码与数据。</p>
+        <div class="eyebrow">World Seed</div>
+        <h2>世界种子</h2>
+        <p>想在自己电脑上复刻同款地形，用这个数字种子就行。生成出来的山川、村庄与生物群系，会跟服务器世界的地貌一致。</p>
       </div>
 
-      <div class="split">
-        <div class="panel reveal">
-          <div class="panel-head"><span>挂载点</span><b>df -hT</b></div>
-          <div class="mounts">
-            <div class="mount"><span class="p">/<em>overlay</em></span><span class="s"><b>9.8 GiB</b> · 已用 72 MiB</span></div>
-            <div class="mount"><span class="p">/tmp/user<em>ext4 · pmem2</em></span><span class="s"><b>9.8 GiB</b> · 本地持久内存盘</span></div>
-            <div class="mount"><span class="p">/home/user<em>hpvs_fs</em></span><span class="s"><b>10 TiB</b> · 共享卷</span></div>
-            <div class="mount"><span class="p">/dev/pmem0<em>块设备</em></span><span class="s"><b>894 MiB</b></span></div>
-            <div class="mount"><span class="p">/dev/pmem1<em>块设备</em></span><span class="s"><b>14.2 GiB</b></span></div>
-          </div>
-        </div>
-
-        <div class="panel reveal">
-          <div class="panel-head"><span>容量水位</span><b>usage</b></div>
-          <div style="padding:24px 22px">
-            <div class="meter">
-              <div class="meter-top"><span>系统盘 /</span><b>72 MiB / 9.8 GiB</b></div>
-              <div class="bar"><i data-w="2%"></i></div>
-            </div>
-            <div class="meter" style="margin-top:22px">
-              <div class="meter-top"><span>内存</span><b>570 MiB / 3.9 GiB</b></div>
-              <div class="bar b2"><i data-w="14%"></i></div>
-            </div>
-            <div class="meter" style="margin-top:22px">
-              <div class="meter-top"><span>Swap</span><b>未启用</b></div>
-              <div class="bar"><i data-w="0%"></i></div>
-            </div>
-            <p style="font-size:12.5px;color:var(--txt-3);margin-top:22px;line-height:1.85">
-              系统盘剩余约 9.7 GiB，日常安装依赖与运行服务空间充裕；
-              大文件建议放在 <span style="font-family:var(--mono);color:#9be8d8">/home/user</span> 共享卷。
-            </p>
-          </div>
+      <div class="seed-box reveal">
+        <div class="seed-label">Seed · 世界种子</div>
+        <div class="seed-num">302304127329527063</div>
+        <div class="seed-sub">64 位数字种子 · 在 Java 版「创建新世界 → 更多世界选项 → 世界种子」中粘贴</div>
+        <div class="seed-actions">
+          <button class="btn btn-primary" data-copy="302304127329527063">复制种子</button>
+          <a class="btn btn-ghost" href="#join">看进服步骤</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ===== 网络 ===== -->
-  <section id="network">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Network</div>
-        <h2>网络接口</h2>
-        <p>实例配备两块虚拟网卡：一块承载公网业务流量，一块是链路本地地址，用于平台内部通信。</p>
-      </div>
-      <div class="net-grid">
-        <div class="nic reveal">
-          <div class="n">eth0 · PRIMARY</div>
-          <div class="ip">9.138.27.220/32</div>
-          <div class="meta">
-            <span>状态 <b>UP</b></span>
-            <span>MTU <b>1500</b></span>
-            <span>队列 <b>fq_codel</b></span>
-          </div>
-        </div>
-        <div class="nic reveal">
-          <div class="n">eth1 · INTERNAL</div>
-          <div class="ip">169.254.112.91/32</div>
-          <div class="meta">
-            <span>类型 <b>链路本地</b></span>
-            <span>MTU <b>1420</b></span>
-            <span>用途 <b>平台内部通信</b></span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 运行环境 ===== -->
-  <section id="runtime">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Runtime</div>
-        <h2>系统与运行环境</h2>
-        <p>基于 KVM 全虚拟化 + Kata Containers 容器隔离，内核 6.6 长期维护分支，开箱即用的语言运行时与工具链。</p>
-      </div>
-      <div class="env-grid">
-        <div class="env reveal"><div class="k">Operating System</div><div class="v">Ubuntu 22.04.5 LTS</div><div class="note">Jammy Jellyfish · 64 位</div></div>
-        <div class="env reveal"><div class="k">Kernel</div><div class="v">6.6.95-bck.4</div><div class="note">amd64 架构</div></div>
-        <div class="env reveal"><div class="k">Virtualization</div><div class="v">KVM + Kata</div><div class="note">全虚拟化 · 容器级隔离</div></div>
-        <div class="env reveal"><div class="k">Python</div><div class="v">3.12.11</div><div class="note">系统预装</div></div>
-        <div class="env reveal"><div class="k">Node.js</div><div class="v">v22.24.0</div><div class="note">LTS 分支</div></div>
-        <div class="env reveal"><div class="k">Git</div><div class="v">2.34.1</div><div class="note">版本控制</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 使用说明 ===== -->
-  <section id="limits">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Notes</div>
-        <h2>配置边界与使用建议</h2>
-        <p>这套配置的定位是「轻量、弹性、够用」，把它当主服务器跑重负载并不合适，清楚边界才好用得久。</p>
-      </div>
       <div class="notes">
-        <div class="note-card reveal">
-          <h4>内存 4 GiB，且没有 Swap</h4>
-          <p>内存耗尽时进程会被直接终止，而不是降速换页。跑数据库、构建 Node 项目时留意留出余量，优先用内存更省的方案。</p>
+        <div class="note reveal">
+          <h4>种子决定的是地形，不是存档</h4>
+          <p>用同一个种子新建的世界，地图地貌、矿脉分布、村庄位置会一致；但服务器里已经建好的建筑、玩家进度，不会因为种子相同而同步过来。</p>
         </div>
-        <div class="note-card reveal">
-          <h4>系统盘是容器层，适合放代码</h4>
-          <p>根分区为 overlay 文件系统，重装或重建实例后内容不保证保留。长期数据与备份建议放在 /home/user 共享卷。</p>
+        <div class="note warn reveal">
+          <h4>这是 Java 版种子</h4>
+          <p>Java 版和基岩版的世界生成算法不同，把同一串数字填进基岩版，出来的地形不会一样。想复刻地形，请用 Java 版新建世界。</p>
         </div>
-        <div class="note-card reveal">
-          <h4>2 核适合常驻轻服务</h4>
-          <p>同时跑 Nginx + 应用 + 定时任务比较从容；编译大项目、并发压测这类短时重活会明显排队，可临时升配更省时间。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 进服步骤 ===== -->
+  <section id="join">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">How to Join</div>
+        <h2>怎么进服</h2>
+        <p>两个版本的操作不一样，照着点就行。先确认网络能解析 <span style="font-family:var(--mono);color:var(--grass-2)">play.simpfun.cn</span>。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step-col reveal">
+          <div class="step-head"><span class="tag sedition-java">JAVA</span><span>Java 版（电脑端）</span></div>
+          <ul class="step-list">
+            <li><span class="n">1</span><span class="t">启动游戏，点「多人游戏」<small>主菜单中间那个按钮</small></span></li>
+            <li><span class="n">2</span><span class="t">点「添加服务器」或「直接连接」</span></li>
+            <li><span class="n">3</span><span class="t">服务器地址栏填：<b>play.simpfun.cn:43354</b><small>整行粘贴即可，端口会自动识别</small></span></li>
+            <li><span class="n">4</span><span class="t">点「加入服务器」进入世界</span></li>
+          </ul>
         </div>
-        <div class="note-card reveal">
-          <h4>单实例，需要自己做备份</h4>
-          <p>没有冗余节点与自动故障转移。关键配置和脚本建议纳入 Git 或定期打包下载，故障时能快速重建。</p>
+
+        <div class="step-col reveal">
+          <div class="step-head"><span class="tag sedition-be">BEDROCK</span><span>基岩版（手机 / 平板 / 主机）</span></div>
+          <ul class="step-list">
+            <li><span class="n">1</span><span class="t">进入「游戏」→「服务器」标签页</span></li>
+            <li><span class="n">2</span><span class="t">下拉到底，点「添加服务器」</span></li>
+            <li><span class="n">3</span><span class="t">服务器地址填：<b>play.simpfun.cn</b><small>注意：这里不要带端口</small></span></li>
+            <li><span class="n">4</span><span class="t">端口填：<b>43354</b><small>填完保存，点进去就能进服</small></span></li>
+          </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 注册方式 ===== -->
+  <section id="register">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Register · 首次进服</div>
+        <h2>第一次进服，先注册</h2>
+        <p>服务器开了登录验证：第一次连上会站在原地不能动，这不是卡了，是要先在聊天栏发一条注册命令。命令就三段——<b>/register</b> 加一个 <b>9 位密码</b>，再把这个密码<b>重复</b>一遍。</p>
+      </div>
+
+      <div class="cmd-box reveal">
+        <div class="cmd-top"><span class="sq"></span><span>聊天栏输入 · 回车发送</span></div>
+        <div class="cmd-body">
+          <div class="cmd-line"><span class="slash">/register</span> <span class="arg">你的9位密码</span> <span class="arg">再输一遍</span></div>
+          <button class="copy" data-copy="/register ">复制 /register</button>
+        </div>
+        <div class="cmd-caption">
+          <span><i>1</i>9 位密码，自己设</span>
+          <span><i>2</i>同一个密码再输一遍</span>
+        </div>
+      </div>
+
+      <div class="pwd">
+        <div class="pwd-card reveal">
+          <div class="k">Password Length</div>
+          <div class="v">注册密码 9 位</div>
+          <p>命令里的第一个参数填你自己设的密码，长度必须是 9 位，多一位少一位都会注册失败。</p>
+        </div>
+        <div class="pwd-card reveal">
+          <div class="k">Repeat Password</div>
+          <div class="v">重复密码</div>
+          <p>第二个参数把同一个密码再输一遍，前后必须完全一致；写错一位就会注册失败，重发一次即可。</p>
+        </div>
+      </div>
+
+      <div class="note warn reveal" style="margin-top:16px">
+        <h4>把密码记牢</h4>
+        <p>注册成功后请记住这串密码。忘记密码无法自己找回，需要在服内联系管理员重置。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 可加入版本 ===== -->
+  <section id="versions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Supported Versions</div>
+        <h2>可加入版本</h2>
+        <p>互通服两端都能进，但客户端版本要落在支持区间内。版本对不上会被直接拒绝，进服前先确认自己游戏里的版本号。</p>
+      </div>
+
+      <div class="core reveal">
+        <span class="core-k">Core Version</span>
+        <span class="core-v">1.21.8</span>
+        <span class="core-d">服务端核心版本。两端通过版本兼容层接入，所以可进区间比核心版本宽很多。</span>
+      </div>
+
+      <div class="ver-grid">
+        <div class="ver java reveal">
+          <div class="edition">Java Edition</div>
+          <div class="range">1.8.x <em>—</em> 1.21.8</div>
+          <div class="desc">电脑端 Java 版：从 1.8.x 到 1.21.8 的正式版本都能进，地址整行填 play.simpfun.cn:43354。</div>
+          <div class="chips">
+            <span class="on">推荐 1.21.8</span>
+            <span>1.8.x 起可进</span>
+            <span>低版本看不到新方块</span>
+          </div>
+        </div>
+
+        <div class="ver be reveal">
+          <div class="edition">Bedrock Edition</div>
+          <div class="range">1.20.x <em>—</em> 1.21.12</div>
+          <div class="desc">手机、平板、主机端基岩版：1.20.x 到 1.21.12 都能进，地址和端口分开填写。</div>
+          <div class="chips">
+            <span class="on">1.20.x 起可进</span>
+            <span>上限 1.21.12</span>
+            <span>端口填 43354</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ver-note reveal">
+        <b>版本怎么查：</b>Java 版在主菜单左下角看版本号，基岩版进「设置 → 关于」查看。<b>跨大版本的老客户端</b>（比如 1.8.x）虽然能进，但看不到新版本才有的方块和物品，部分机制表现也会不同，正常游玩建议直接用 <b>1.21.8</b>。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 互通说明 ===== -->
+  <section id="cross">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Cross-play</div>
+        <h2>互通服是什么意思</h2>
+        <p>服务器装了跨平台互通层，Java 版和基岩版的玩家会出现在同一个世界里，能互相看见、一起玩。填写方式不同，进的是同一个服。</p>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table>
+          <thead>
+            <tr><th>项目</th><th>Java 版</th><th>基岩版</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>地址栏填什么</th><td><code>play.simpfun.cn:43354</code></td><td><code>play.simpfun.cn</code></td></tr>
+            <tr><th>端口怎么填</th><td>写在地址里，不用单独填</td><td>单独填 <code>43354</code></td></tr>
+            <tr><th>入口位置</th><td>多人游戏 → 添加服务器</td><td>游戏 → 服务器 → 添加服务器</td></tr>
+            <tr><th>能一起玩吗</th><td colspan="2">能。两端进的是同一个世界，可以互相看到、聊天、一起探索</td></tr>
+            <tr><th>版本差异</th><td colspan="2">跨平台互通属于转换层，个别机制（部分红石行为、部分物品与附魔表现）两端可能不完全一致，遇到异常以实际游戏表现和服内公告为准</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">FAQ</div>
+        <h2>常见问题</h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>连不上服务器，先排查什么？</summary>
+          <p>依次检查：地址是不是 <code style="font-family:var(--mono);color:var(--grass-2)">play.simpfun.cn:43354</code> 原样拼写；基岩版是否把端口单独填成了 43354；本地网络是否能正常解析域名（可以先用浏览器打开 play.simpfun.cn 试试）；游戏版本是否更新到最新。都正常还连不上，多半是服务器侧状态问题，等一会儿或联系管理员。</p>
+        </details>
+        <details>
+          <summary>为什么地址后面要带一个端口号？</summary>
+          <p>同一台主机上可能跑着多个服务，端口就是用来区分它们的大门号。Java 版可以直接把 <code style="font-family:var(--mono);color:var(--grass-2)">地址:端口</code> 写在一起；基岩版的界面把这两项拆开了，所以要分开填。</p>
+        </details>
+        <details>
+          <summary>种子能用来干什么？</summary>
+          <p>用 <code style="font-family:var(--mono);color:var(--grass-2)">302304127329527063</code> 在 Java 版新建世界，可以生成和服务器一致的地形，方便提前踩点、找村庄、规划建筑位置。但它是地形种子，不会带来服务器里的建筑和玩家进度。</p>
+        </details>
+        <details>
+          <summary>手机能进吗？</summary>
+          <p>能。手机和平板用基岩版，按上面的步骤填地址和端口即可。互通服的意义就在这——手机玩家和电脑玩家在同一个世界里。</p>
+        </details>
+        <details>
+          <summary>页面上的信息是最新的吗？</summary>
+          <p>地址、端口和种子都按管理员提供的内容填写。如果服主换了地址或端口，需要同步更新本页，否则玩家会连着旧地址。</p>
+        </details>
       </div>
     </div>
   </section>
 
   <footer>
     <div class="wrap">
-      <span>CLOUD INSTANCE · SPEC SHEET</span>
-      <span>数据采集自实例运行时 · Ubuntu 22.04.5 LTS / 2 vCPU / 4 GiB</span>
+      <span>SIMPFUN 互通服 · JAVA × BEDROCK</span>
+      <span>play.simpfun.cn:43354 · SEED 302304127329527063</span>
     </div>
   </footer>
 </main>
 
-<script>
-  // 进度条：进入视口后填充
-  var bars = document.querySelectorAll('.bar i');
-  var barObs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        var el = e.target;
-        setTimeout(function(){ el.style.width = el.dataset.w || '0%'; }, 120);
-        barObs.unobserve(el);
-      }
-    });
-  }, {threshold:.4});
-  bars.forEach(function(b){ barObs.observe(b); });
+<div class="toast" id="toast">已复制</div>
 
-  // 区块入场
-  var reveals = document.querySelectorAll('.reveal');
-  var revObs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('in');
-        revObs.unobserve(e.target);
-      }
+<script>
+  (function(){
+    var toast = document.getElementById('toast');
+    var timer = null;
+    function showToast(msg){
+      toast.textContent = msg || '已复制';
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function(){ toast.classList.remove('show'); }, 1600);
+    }
+    function fallbackCopy(text){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    document.querySelectorAll('[data-copy]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var text = btn.getAttribute('data-copy');
+        if(navigator.clipboard && window.isSecureContext){
+          navigator.clipboard.writeText(text).then(function(){
+            showToast('已复制：' + text);
+          }).catch(function(){
+            showToast(fallbackCopy(text) ? ('已复制：' + text) : '复制失败，请手动选中复制');
+          });
+        } else {
+          showToast(fallbackCopy(text) ? ('已复制：' + text) : '复制失败，请手动选中复制');
+        }
+      });
     });
-  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-  reveals.forEach(function(el, i){
-    el.style.transitionDelay = (i % 4) * 60 + 'ms';
-    revObs.observe(el);
-  });
+
+    var reveals = document.querySelectorAll('.reveal');
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          obs.unobserve(e.target);
+        }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el, i){
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+      obs.observe(el);
+    });
+  })();
 </script>
 </body>
 </html>
