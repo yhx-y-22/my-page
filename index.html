@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SIMPFUN 互通服 · Java × 基岩 同服联机</title>
-<meta name="description" content="SIMPFUN 互通服务器，Java 版与基岩版同服：地址 play.simpfun.cn:43354，端口 43354，Java 1.8.x–1.21.8、基岩 1.20.x–1.21.12 均可进入，核心版本 1.21.8，进服用 /register 注册。">
+<meta name="description" content="SIMPFUN 互通服务器，Java 版与基岩版同服：地址 play.simpfun.cn:43354，端口 43354。推荐 JE 1.21.8+ / BE 1.21.12X，兼容 JE 1.10.X–1.21.x、BE 1.21.10X–1.21.12X，核心 1.21.8，进服用 /register 注册。">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Mono:wght@400;500;700&display=swap">
 <style>
@@ -71,7 +71,7 @@
   }
   .brand b{font-size:15px;letter-spacing:.01em}
   .brand small{font-family:var(--mono);font-size:10.5px;color:var(--txt-3);letter-spacing:.12em;margin-left:6px;text-transform:uppercase}
-  nav ul{display:flex;gap:22px;list-style:none;font-size:13px}
+  nav ul{display:flex;gap:18px;list-style:none;font-size:12.8px}
   nav a{color:var(--txt-2);text-decoration:none;transition:color .2s;padding:4px 0;border-bottom:2px solid transparent}
   nav a:hover{color:var(--grass-2);border-bottom-color:var(--grass)}
   .online{
@@ -283,6 +283,12 @@
   .ver.be .edition{color:#7be0ef}
   .ver .range{font-family:var(--mono);font-size:clamp(19px,2.5vw,25px);margin:13px 0 2px;letter-spacing:.01em;line-height:1.3}
   .ver .range em{font-style:normal;color:var(--txt-3);font-size:.6em;margin:0 5px}
+  .ver-compat{
+    display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;
+    padding:7px 11px;border:1px solid var(--line);background:rgba(255,255,255,.02);
+  }
+  .ver-compat span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-3)}
+  .ver-compat b{font-family:var(--mono);font-size:12.6px;color:var(--grass-2);font-weight:500}
   .ver .desc{font-size:12.8px;color:var(--txt-2);font-weight:300;margin-top:10px;line-height:1.85}
   .ver .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
   .ver .chips span{
@@ -319,6 +325,25 @@
     font-family:var(--mono);font-size:12.4px;color:var(--grass-2);
     background:rgba(103,201,79,.1);padding:1px 6px;border:1px solid rgba(103,201,79,.2);
   }
+
+  /* ===== 玩家群 ===== */
+  .qq-band{
+    display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+    border:2px solid #33465c;background:linear-gradient(120deg,rgba(95,214,232,.1),rgba(103,201,79,.06));
+    padding:32px 34px;box-shadow:6px 6px 0 rgba(0,0,0,.45);position:relative;overflow:hidden;
+  }
+  .qq-band::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:radial-gradient(circle at 88% 20%,rgba(95,214,232,.18),transparent 60%);
+  }
+  .qq-left{position:relative}
+  .qq-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--diamond)}
+  .qq-num{
+    font-family:var(--mono);font-size:clamp(26px,3.6vw,38px);font-weight:700;
+    letter-spacing:.06em;color:#dff8ff;margin:10px 0 6px;line-height:1.15;
+  }
+  .qq-left p{font-size:13px;color:var(--txt-2);font-weight:300;max-width:460px}
+  .qq-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative}
 
   /* ===== FAQ ===== */
   .faq{max-width:880px}
@@ -362,6 +387,8 @@
     .wrap,.nav{padding-left:16px;padding-right:16px}
     .addr .txt{font-size:13px;padding:12px}
     .seed-box{padding:22px}
+    .qq-band{padding:24px 20px}
+    .qq-left p{font-size:12.5px}
     .seed-num{font-size:22px}
     .art{height:200px}
     .block{width:84px;height:84px}
@@ -388,6 +415,7 @@
         <li><a href="#register">注册方式</a></li>
         <li><a href="#versions">可加入版本</a></li>
         <li><a href="#cross">互通说明</a></li>
+        <li><a href="#qq">玩家群</a></li>
         <li><a href="#faq">常见问题</a></li>
       </ul>
     </nav>
@@ -416,6 +444,7 @@
           <span class="pill">IP <b>play.simpfun.cn</b></span>
           <span class="pill">端口 <b>43354</b></span>
           <span class="pill">类型 <b>互通服</b></span>
+          <span class="pill">QQ 群 <b>624125017</b></span>
         </div>
       </div>
 
@@ -576,37 +605,39 @@
       </div>
 
       <div class="core reveal">
-        <span class="core-k">Core Version</span>
-        <span class="core-v">1.21.8</span>
-        <span class="core-d">服务端核心版本。两端通过版本兼容层接入，所以可进区间比核心版本宽很多。</span>
+        <span class="core-k">Recommended</span>
+        <span class="core-v">JE 1.21.8+ · BE 1.21.12X</span>
+        <span class="core-d">两端各自的主推版本。服务端核心为 1.21.8，另有版本兼容层，所以老客户端也能连入。</span>
       </div>
 
       <div class="ver-grid">
         <div class="ver java reveal">
           <div class="edition">Java Edition</div>
-          <div class="range">1.8.x <em>—</em> 1.21.8</div>
-          <div class="desc">电脑端 Java 版：从 1.8.x 到 1.21.8 的正式版本都能进，地址整行填 play.simpfun.cn:43354。</div>
+          <div class="range">1.21.8<em>+</em></div>
+          <div class="ver-compat"><span>兼容</span><b>1.10.X — 1.21.x</b></div>
+          <div class="desc">电脑端 Java 版：优先用 1.21.8 及以上；较老的客户端在 1.10.X 到 1.21.x 之间也能连入。</div>
           <div class="chips">
-            <span class="on">推荐 1.21.8</span>
-            <span>1.8.x 起可进</span>
+            <span class="on">推荐 1.21.8+</span>
+            <span>兼容 1.10.X–1.21.x</span>
             <span>低版本看不到新方块</span>
           </div>
         </div>
 
         <div class="ver be reveal">
           <div class="edition">Bedrock Edition</div>
-          <div class="range">1.20.x <em>—</em> 1.21.12</div>
-          <div class="desc">手机、平板、主机端基岩版：1.20.x 到 1.21.12 都能进，地址和端口分开填写。</div>
+          <div class="range">1.21.12X</div>
+          <div class="ver-compat"><span>兼容</span><b>1.21.10X — 1.21.12X</b></div>
+          <div class="desc">手机、平板、主机端基岩版：用 1.21.12X，兼容 1.21.10X 到 1.21.12X 之间的版本。</div>
           <div class="chips">
-            <span class="on">1.20.x 起可进</span>
-            <span>上限 1.21.12</span>
+            <span class="on">推荐 1.21.12X</span>
+            <span>兼容 1.21.10X–1.21.12X</span>
             <span>端口填 43354</span>
           </div>
         </div>
       </div>
 
       <div class="ver-note reveal">
-        <b>版本怎么查：</b>Java 版在主菜单左下角看版本号，基岩版进「设置 → 关于」查看。<b>跨大版本的老客户端</b>（比如 1.8.x）虽然能进，但看不到新版本才有的方块和物品，部分机制表现也会不同，正常游玩建议直接用 <b>1.21.8</b>。
+        <b>版本怎么查：</b>Java 版在主菜单左下角看版本号，基岩版进「设置 → 关于」查看。<b>跨大版本的老客户端</b>（比如 1.10.X）虽然能进，但看不到新版本才有的方块和物品，部分机制表现也会不同，正常游玩建议直接用 <b>1.21.8</b>。
       </div>
     </div>
   </section>
@@ -633,6 +664,23 @@
             <tr><th>版本差异</th><td colspan="2">跨平台互通属于转换层，个别机制（部分红石行为、部分物品与附魔表现）两端可能不完全一致，遇到异常以实际游戏表现和服内公告为准</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 玩家群 ===== -->
+  <section id="qq">
+    <div class="wrap">
+      <div class="qq-band reveal">
+        <div class="qq-left">
+          <div class="qq-k">QQ Group · 玩家群</div>
+          <div class="qq-num">624125017</div>
+          <p>进服连不上、版本对不上、想找人一起玩，都可以进群说一声，群里同步开服与版本变动。</p>
+        </div>
+        <div class="qq-actions">
+          <button class="btn btn-primary" data-copy="624125017">复制群号</button>
+          <a class="btn btn-ghost" href="#connect">回到连接信息</a>
+        </div>
       </div>
     </div>
   </section>
@@ -672,7 +720,7 @@
   <footer>
     <div class="wrap">
       <span>SIMPFUN 互通服 · JAVA × BEDROCK</span>
-      <span>play.simpfun.cn:43354 · SEED 302304127329527063</span>
+      <span>QQ 群 624125017 · play.simpfun.cn:43354 · SEED 302304127329527063</span>
     </div>
   </footer>
 </main>
